@@ -190,5 +190,8 @@ document.addEventListener('submit',e=>{e.preventDefault();const v=i=>$(i).value.
  if(e.target.id=='fform'){S.food=[...(S.own?S.food:[]),{n:v('fn'),a:v('fa'),d:v('fd'),k:v('fk')}];S.own=true;save();go('set',1)}});
 document.addEventListener('input',wake);
 document.addEventListener('keydown',e=>{if($('sheet').hidden)return;if(e.key=='Escape')$('sheet').hidden=true;if(e.key=='Tab'){e.preventDefault();$('sok').focus()}});
-scene();home();wake();
+// Keep the screen on (Safari 16.4+). Re-ask after the page comes back or on any tap.
+let lock=null;const keep=async()=>{try{if('wakeLock'in navigator&&!lock&&document.visibilityState=='visible'){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}}catch(e){}};
+document.addEventListener('visibilitychange',keep);document.addEventListener('pointerdown',keep,{passive:true});
+scene();home();wake();keep();
 }</script></body></html>
