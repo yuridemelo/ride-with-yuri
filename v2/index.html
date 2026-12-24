@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Ride With Yuri"><meta name="theme-color" content="#0f3f38">
+<title>Ride With Yuri</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday, warm: a host's welcome
+   IDEA a St. Charles streetcar rolling past painted New Orleans houses, all the way across the screen
+   COLOUR shutter green ground, coral evening sky, painted-house pastels for the doors
+   TYPE Caprasimo + Figtree
+   KIOSK iPad Air 10.9" on a headrest, landscape (1180x820), Home Screen web app + Guided Access */
+:root{color-scheme:light;--g:#0f3f38;--g2:#1b574d;--ink:#12302b;--cream:#fff4e0;--coral:#ff8d6b;--pink:#f9b3a9;--butter:#ffd46e;--mint:#aee0c6;--blue:#a5d3ec;--red:#b3261e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overscroll-behavior:none}
+body{margin:0;background:var(--g);color:var(--cream);font:500 17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+input,textarea{-webkit-user-select:text;user-select:text}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+button:active{transform:scale(.98)}
+h1,h2,h3{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:34px}h2{font-size:32px}h3{font-size:21px}p{margin:0}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.i{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* home */
+.home{display:flex;flex-direction:column;min-height:100%}
+.band{position:relative;height:250px;background:linear-gradient(#ff8d6b,#ffc98c);color:var(--ink);overflow:hidden;flex:none}
+.band>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hi{position:absolute;left:20px;right:20px;top:max(16px,env(safe-area-inset-top));z-index:1}
+.hi p{margin-top:6px;font-weight:600}
+.again{position:absolute;right:20px;bottom:18px;z-index:2;background:var(--ink);color:var(--cream);border-radius:26px;min-height:52px;padding:0 20px 0 14px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.again .i{width:26px;height:26px}
+.car{animation:roll 50s linear -16s infinite}
+@keyframes roll{0%{transform:translateX(-440px)}40%{transform:translateX(560px)}60%{transform:translateX(560px)}100%{transform:translateX(1280px)}}
+@media(prefers-reduced-motion:reduce){.car{animation:none;transform:translateX(560px)}}
+.main{padding:16px;display:grid;gap:14px;flex:1}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.door{color:var(--ink);text-align:left;border-radius:14px;padding:14px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.door b{font:400 20px/1.1 Caprasimo,Georgia,serif;display:block}.door span{font-size:15px;line-height:1.25;display:block;margin-top:3px}
+.side{display:grid;gap:12px;align-content:start}
+.tnow{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.tnow h3{font-size:20px;margin-top:2px}.tnow .a{min-height:46px;margin:0;padding:8px 12px}.tnow .why{font-size:15px;line-height:1.3}
+.tag{display:inline-block;align-self:flex-start;font:700 12px/1.4 Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--cream);border-radius:6px;padding:2px 7px}
+.tag.light{background:var(--cream);color:var(--ink)}
+.link{background:none;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:4px 0;text-align:left;min-height:40px;align-self:flex-start}
+.spon{display:flex;align-items:center;gap:12px;width:100%;background:var(--cream);color:var(--ink);border-radius:16px;padding:10px;text-align:left;min-height:84px}
+.spon img,.spon i.ph{width:96px;height:64px;object-fit:cover;border-radius:10px;flex:none;display:block}
+.spon .tag{display:inline-block}.spon b{font:400 19px/1.1 Caprasimo,Georgia,serif;display:block;margin-top:4px}.spon span{font-size:14px;line-height:1.25;display:block}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.quiet{background:none;min-height:44px;padding:0 4px;font-size:15px;text-decoration:underline;text-underline-offset:3px;color:var(--cream)}
+/* inner screens */
+.view{max-width:900px;margin:auto;padding:12px 16px 40px}
+.back{background:var(--g2);border-radius:24px;min-height:48px;padding:0 20px 0 14px;font-weight:600;color:var(--cream);display:inline-flex;align-items:center;gap:6px;margin-bottom:18px}
+.back .i{width:22px;height:22px}
+.lead{margin:8px 0 20px;max-width:36em}
+.sub{margin:22px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--g2);color:var(--cream);border-radius:24px;min-height:48px;padding:0 18px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--butter);color:var(--ink)}
+.chip.dark{background:var(--ink);color:var(--cream)}
+.panel .chip[aria-pressed=false],.panel .chip:not([aria-pressed]){background:var(--g)}
+.list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.row{border-radius:14px;padding:14px 16px;color:var(--ink);text-align:left;min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:19px}
+.row small{font-weight:600;font-size:15px;white-space:nowrap}
+.row.cr{background:var(--cream)}
+.card{background:var(--cream);color:var(--ink);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}.card .w{font-weight:700;font-size:15px}
+.card .row,.card .go{margin-top:6px}
+.card.sp{box-shadow:inset 0 0 0 4px var(--butter)}
+.steps{margin:4px 0 0;padding-left:22px}.steps li{margin:3px 0}
+.note{font-size:15px;margin-top:18px;max-width:40em}
+form{display:grid;gap:12px}label{font-weight:700;display:grid;gap:5px}
+input,select,textarea{background:#fff;color:var(--ink);border:2px solid #6d8b84;border-radius:10px;min-height:48px;padding:10px 12px;font-size:17px;font-weight:500;width:100%}
+.srch{display:flex;gap:10px;flex-wrap:wrap}.srch input{flex:1 1 260px}
+.go{background:var(--butter);color:var(--ink);border-radius:12px;min-height:52px;padding:0 20px;font-weight:700}
+.danger{background:var(--red);color:#fff}
+.a{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:2px solid #6d8b84;border-radius:12px;min-height:54px;padding:10px 14px;margin-top:10px;font-weight:600}
+.a.ok{background:#bfe8cf;border-color:#176b46}.a.no{background:#ffd3ca;border-color:var(--red)}
+.q{background:var(--cream);color:var(--ink);border-radius:16px;padding:20px}
+.q .why{margin:14px 0;min-height:1.4em}
+.score{display:flex;gap:6px;margin-bottom:16px}.score i{height:10px;flex:1;border-radius:5px;background:var(--g2)}.score .ok{background:var(--butter)}.score .no{background:var(--coral)}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,84px));gap:12px;justify-content:center;margin-top:18px}
+.pad button{background:var(--g2);color:var(--cream);border-radius:16px;min-height:68px;font-size:26px;font-weight:600}.pad .s{font-size:16px}
+.dots{text-align:center;font-size:34px;letter-spacing:10px;height:48px;line-height:48px}
+.panel{background:var(--g2);border-radius:16px;padding:16px;margin-top:16px}.panel h3{margin-bottom:12px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #4b7f75}
+.it p{margin-top:4px}
+.qr{background:#fff;border-radius:16px;padding:20px;width:min(100%,300px);margin:18px auto;display:block}
+.stars{border:0;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}.stars legend{font-weight:700;margin-bottom:6px}
+.star{font-size:32px;line-height:1;width:58px;height:58px;border-radius:12px;background:var(--g2);color:#6f968d}.star[aria-pressed=true]{color:var(--butter)}
+.now{display:flex;gap:12px;align-items:center;background:var(--g2);border-radius:14px;padding:10px;margin-bottom:14px}.now img{width:56px;height:56px;border-radius:8px;flex:none}.now b{display:block}.now small{opacity:.85}
+.trk{justify-content:flex-start}.trk img{width:52px;height:52px;border-radius:8px;flex:none;background:#ddd}.trk span{flex:1}
+.adv{display:grid;gap:24px}.adv img,.adv i.ph{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;display:block}
+.adv .offer{font-weight:700;font-size:22px;margin-top:12px}.adv .qr{margin:0 auto}
+.ad-it{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #4b7f75}.ad-it img,.ad-it i.ph{width:72px;height:46px;object-fit:cover;border-radius:8px;flex:none;display:block}.ad-it div{flex:1}.ad-it small{display:block;opacity:.85}
+.cks{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.ck{display:flex;align-items:center;gap:8px;font-weight:600;background:var(--g);border-radius:10px;padding:8px 10px}.ck input{width:22px;height:22px;min-height:0;flex:none}
+.brk{background:var(--cream);color:var(--ink);border-radius:16px;padding:20px;display:grid;gap:18px}.brk img,.brk i.ph{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}.brk .qr{width:190px;padding:12px;margin:0}
+.rep{background:#fff;color:var(--ink);border-radius:16px;padding:24px}.rep table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}.rep th,.rep td{text-align:left;padding:8px 6px;border-bottom:1px solid #d7e0dd}.rep td+td,.rep th+th{text-align:right}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.big div{background:var(--cream);border-radius:12px;padding:12px}.big b{display:block;font:400 34px/1.1 Caprasimo,Georgia,serif}
+/* full-screen loop when nobody taps */
+#show{position:fixed;inset:0;z-index:9;background:var(--g);color:var(--cream);display:grid}
+#show.ad{grid-template-rows:1fr auto}
+#show .pic{background-size:cover;background-position:center}
+#show .txt{padding:28px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+#show.solo .txt{max-width:980px;width:100%;margin:auto;padding:48px 36px}
+#show h2{font-size:44px}#show .offer{font-weight:700;font-size:22px}#show .qr{width:180px;padding:12px;margin:6px 0 0}
+#show .sa .a{font-size:21px;min-height:64px}#show .why{font-size:20px;min-height:1.5em}
+#show .hint{position:absolute;top:max(14px,env(safe-area-inset-top));right:18px;background:#0a2b26cc;border-radius:20px;padding:6px 14px;font-weight:600;font-size:15px}
+.sheet{position:fixed;inset:auto 0 0;background:var(--butter);color:var(--ink);padding:22px 22px calc(22px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0;box-shadow:0 0 0 100vmax #0a2b26b3;z-index:10}
+.sheet div{max-width:760px;margin:auto}.sheet h2{font-size:38px}.sheet p{margin:10px 0 18px;font-size:19px}.sheet .go{background:var(--ink);color:#fff;width:100%}
+@media(min-width:700px){
+.doors{grid-template-columns:repeat(4,minmax(0,1fr))}
+.adv{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+.brk{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+#show.ad{grid-template-rows:none;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}#show .txt{padding:48px}#show h2{font-size:56px}#show .offer{font-size:26px}#show .qr{width:230px;padding:14px}
+.band{height:290px}h1{font-size:44px}.hi{left:32px}
+}
+@media(min-width:1000px) and (orientation:landscape){
+body{font-size:18px}
+.home{height:100vh;height:100dvh;overflow:hidden}
+.band{height:310px}
+.hi{left:max(36px,env(safe-area-inset-left));top:max(28px,env(safe-area-inset-top))}h1{font-size:48px}.hi p{font-size:21px}
+.main{grid-template-columns:minmax(0,1fr) 340px;padding:18px max(28px,env(safe-area-inset-right)) 0 max(28px,env(safe-area-inset-left));min-height:0}
+.doors{grid-auto-rows:minmax(0,1fr);gap:14px}
+.door{min-height:0;padding:16px 18px;border-radius:18px}.door b{font-size:23px}.door span{font-size:16px}.door .i{width:40px;height:40px}
+.side{grid-template-rows:minmax(0,1fr) auto;align-content:stretch;min-height:0}
+.foot{padding:8px max(28px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(28px,env(safe-area-inset-left))}
+.view{max-width:1100px;padding:28px 36px 48px}h2{font-size:40px}
+.list{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}.row{min-height:72px;font-size:20px}
+.q{padding:26px}.q h3{font-size:26px}.q .a{min-height:62px;font-size:19px}
+}
+</style></head><body>
+<svg hidden><defs>
+<g id="i-cup"><path d="M6 8h12l-1.500 14h-9zM4.500 8h15M12 8l1.500-6H17M7 13h10"/></g><g id="i-note"><path d="M9 18V5l11-2v13M9 9l11-2"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></g>
+<g id="i-tv"><path d="M3 4h18v13H3zM8 21h8M10 8l5 2.500-5 2.500z"/></g><g id="i-fork"><path d="M5 2v6a3 3 0 0 0 6 0V2M8 2v20M18 22v-8h-3V8c0-3 1.500-5 3-6z"/></g>
+<g id="i-quiz"><circle cx="12" cy="12" r="10"/><path d="M9 9.500a3 3 0 1 1 4.200 2.700c-.8.400-1.200 1-1.200 1.800M12 17.500v.1"/></g><g id="i-say"><path d="M4 4h16v12H10l-5 4v-4H4zM8 8.500h8M8 12h5"/></g>
+<g id="i-again"><path d="M4 16V11l2.500-5h11L20 11v5zM4 11h16"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></g><g id="i-back"><path d="M15 5l-7 7 7 7"/></g>
+<g id="i-bell"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></g><g id="i-pen"><path d="M4 20h4L19 9l-4-4L4 16zM13.500 6.500l4 4"/></g>
+</defs></svg>
+
+<div class="home" id="home">
+<header class="band"><svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A green streetcar rolling past painted New Orleans houses"><g id="scene"></g></svg>
+<div class="hi"><h1 id="greet">Welcome aboard, I’m Yuri</h1><p id="trip">Please buckle up, then make yourself at home.</p></div>
+<button class="again" id="againb" data-go="again" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-again"/></svg>Ride with Yuri again</button></header>
+<main class="main"><div class="doors" id="doors"></div>
+<aside class="side"><div class="tnow" id="tnow" aria-live="polite"></div><div><button class="spon" id="spon" hidden></button><button class="quiet" id="dealsl" data-go="deals" hidden>See all local deals</button></div></aside></main>
+<footer class="foot"><span>Thank you for riding with me</span><button class="quiet" data-go="pin">Driver</button></footer></div>
+<main class="view" id="view" hidden></main>
+<div id="show" role="dialog" aria-label="Trivia, fun facts and local deals" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="st" hidden><div><h2 id="st"></h2><p id="sheetp"></p><button class="go" id="sok">OK</button></div></div>
+
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const C=['butter','mint','pink','blue'],bg=i=>`style="background:var(--${C[i%4]})"`;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const time=()=>new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+
+// ---------- content ----------
+const FOOD=[
+{n:'Café du Monde',a:'French Quarter',d:'Beignets under a snow of powdered sugar, with café au lait.',k:'Sweet'},
+{n:'Parkway Bakery & Tavern',a:'Mid-City',d:'Po’boys since 1911. Get the roast beef, dressed.',k:'Quick'},
+{n:'Central Grocery',a:'French Quarter',d:'Where the muffuletta was born. One is big enough to share.',k:'Quick'},
+{n:'Dooky Chase’s',a:'Tremé',d:'Leah Chase’s Creole kitchen: gumbo and fried chicken.',k:'Sit-down'},
+{n:'Commander’s Palace',a:'Garden District',d:'A dressed-up Creole dinner. Save room for bread pudding soufflé.',k:'Sit-down'},
+{n:'Antoine’s',a:'French Quarter',d:'Open since 1840. Oysters Rockefeller was created here.',k:'Sit-down'},
+{n:'Galatoire’s',a:'French Quarter',d:'Old-school Bourbon Street dining. Friday lunch is a local ritual.',k:'Sit-down'},
+{n:'Willie Mae’s Scotch House',a:'Tremé',d:'Some of the most famous fried chicken in the country.',k:'Quick'},
+{n:'Mother’s Restaurant',a:'CBD',d:'Ham and roast beef po’boys, cafeteria style.',k:'Quick'},
+{n:'Acme Oyster House',a:'French Quarter',d:'Raw and chargrilled oysters.',k:'Sit-down'},
+{n:'Napoleon House',a:'French Quarter',d:'A Pimm’s Cup and a warm muffuletta in a very old building.',k:'Quick'},
+{n:'Coop’s Place',a:'French Quarter',d:'A dark little bar with great rabbit and sausage jambalaya.',k:'Quick'},
+{n:'Cochon',a:'Warehouse District',d:'Cajun cooking from a wood-fired kitchen.',k:'Sit-down'},
+{n:'Domilise’s Po-Boy & Bar',a:'Uptown',d:'A neighborhood po’boy counter.',k:'Quick'},
+{n:'Jacques-Imo’s',a:'Uptown',d:'Funky Creole on Oak Street. Try the shrimp and alligator cheesecake.',k:'Sit-down'},
+{n:'Camellia Grill',a:'Uptown',d:'A diner counter for omelets, burgers and freezes.',k:'Quick'},
+{n:'Liuzza’s by the Track',a:'Mid-City',d:'Gumbo and a barbecue shrimp po’boy near the Fair Grounds.',k:'Quick'},
+{n:'Elizabeth’s',a:'Bywater',d:'Big brunch plates. Order the praline bacon.',k:'Sit-down'},
+{n:'Bacchanal',a:'Bywater',d:'Wine, cheese and live music in a backyard.',k:'Drinks'},
+{n:'Angelo Brocato',a:'Mid-City',d:'Italian gelato and cannoli since 1905.',k:'Sweet'},
+{n:'Hansen’s Sno-Bliz',a:'Uptown',d:'Shaved-ice sno-balls since 1939. Open in the warm months.',k:'Sweet'}];
+const ITEMS='Drinks:\nWater\nCola\nDiet cola\nLemon-lime soda\nOrange soda\nRoot beer\nSnacks:\nBubble gum\nMints\nComfort:\nPhone charger (USB-C)\nPhone charger (Lightning)\nTissues\nHand sanitizer';
+const NEED=[['Comfort',[['Cooler','Could you make it cooler, please?'],['Warmer','Could you make it warmer, please?'],['More air','Could I get a bit more air, please?'],['Open my window','Could you open my window a little, please?'],['Close my window','Could you close my window, please?'],['Seat heater','Could you turn on my seat heater, please?']]],
+['Sound',[['Music up','Could you turn the music up, please?'],['Music down','Could you turn the music down, please?'],['No music','No music, please.']]],
+['The ride',[['Quiet ride','I would like a quiet ride, please.'],['Let’s chat','I’m happy to chat!'],['A bit slower','Could you drive a little slower, please?'],['Add a stop','I need to add a stop, please.'],['Car sick','I’m feeling a bit car sick.']]],
+['Phone',[['Phone charger','Could I use a phone charger, please?']]]];
+const MOODS=[['New Orleans jazz','new orleans jazz'],['Brass band','new orleans brass band'],['Bounce','new orleans bounce'],['Zydeco','zydeco'],['Pop hits','pop hits'],['Hip-hop','hip hop hits'],['Country','country hits'],['Brazilian','musica brasileira'],['Something calm','calm acoustic'],['No music','']];
+const QB0=[
+['Why is New Orleans called the Crescent City?',['The river bends around it','Its moonlit parades','A crescent-shaped pastry'],0,'The old city grew along a sharp bend in the Mississippi.'],
+['What do locals call the strip of grass in the middle of a road?',['The median','The neutral ground','The boulevard'],1,'Canal Street’s middle was said to divide the Creole and American sides of town.'],
+['What is a lagniappe?',['A carriage','A parade float','A little something extra'],2,'Say LAN-yap. Like the free drinks in this car.'],
+['What makes a muffuletta a muffuletta?',['Olive salad','Hot sauce','Pickled okra'],0,'It goes on a round Sicilian loaf with cured meats and cheese.'],
+['Which three vegetables are the Creole “holy trinity”?',['Onion, carrot, celery','Onion, celery, bell pepper','Garlic, okra, tomato'],1,'It’s the start of gumbo, jambalaya and étouffée.'],
+['You find the baby in your king cake. Now what?',['You buy the next one','You lead the parade','You do the dishes'],0,'That’s how one cake becomes a whole season of cake.'],
+['Mardi Gras purple stands for justice and green for faith. What about gold?',['Luck','Power','Music'],1,'The colors go back to the first Rex parade in 1872.'],
+['Which musician is the New Orleans airport named after?',['Fats Domino','Louis Armstrong','Dr. John'],1,'Armstrong was born here in 1901.'],
+['Since when has the St. Charles streetcar line been running?',['1835','1923','1964'],0,'It began as a railroad out to the town of Carrollton.'],
+['Which famous dish was created at Antoine’s?',['Oysters Rockefeller','Bananas Foster','Shrimp and grits'],0,'Antoine’s, open since 1840, created it in 1889.'],
+['Where was Bananas Foster created?',['Brennan’s','Café du Monde','Commander’s Palace'],0,'It was first flambéed at Brennan’s in the 1950s.'],
+['Louisiana doesn’t have counties. What does it have?',['Parishes','Districts','Wards'],0,'The name goes back to the old church parishes.'],
+['In what year was New Orleans founded?',['1718','1776','1803'],0,'That’s older than the United States. 1803 is when it became American.'],
+['Which New Orleans park is bigger than Central Park in New York?',['City Park','Audubon Park','Armstrong Park'],0,'City Park covers about 1,300 acres.'],
+['How many days before Easter is Mardi Gras?',['40','47','52'],1,'Mardi Gras is the day before Ash Wednesday, when Lent starts.'],
+['What do Saints fans shout?',['Who Dat!','Geaux Tigers!','Roll Tide!'],0,'“Who dat say dey gonna beat dem Saints?”'],
+['What is a New Orleans sno-ball?',['Finely shaved ice with syrup','A Christmas snowball fight','A frozen daiquiri'],0,'Softer than a snow cone. Hansen’s has made them since 1939.'],
+['Why are so many New Orleans tombs above ground?',['The ground is full of water','A French law','To save space'],0,'The water table is high. The cemeteries are called “cities of the dead.”']];
+const FACTS=['New Orleans was founded in 1718, almost 60 years before the United States.','The St. Charles streetcar line began in 1835. It’s one of the oldest street railways in the world.','Louisiana has parishes, not counties.','Much of New Orleans sits below sea level. Levees and pumps keep it dry.','Oysters Rockefeller was created at Antoine’s in 1889. It was named for the richest man of the day.','City Park is bigger than New York’s Central Park.','People gathered in Congo Square, in Tremé, to drum and dance on Sundays. It’s one of the roots of jazz.','Red beans and rice is the Monday meal. It simmered all day while the laundry got done.','King cake season starts on January 6 and lasts until Mardi Gras.','Louis Armstrong was born in New Orleans in 1901.'];
+const W=[['Where y’at?','wair-YAT','How are you doing?'],['Making groceries','MAKE-in GRO-sreez','Going food shopping.'],['Neutral ground','NOO-trul ground','The strip in the middle of the road.'],['Lagniappe','LAN-yap','A little something extra, for free.'],['Dressed','drest','On a po’boy: lettuce, tomato, pickles and mayo.'],['Cher','sha','“Dear” or “friend.” From Cajun French.'],['Pass a good time','','Have fun. Enjoy yourself.'],['Go-cup','GO-cup','A plastic cup so you can take your drink with you.'],['Banquette','BAN-kit','An old word for the sidewalk.'],['Who dat?','who-DAT','The Saints’ cheer.'],['Yat','yat','A local with the classic New Orleans accent.'],['Tchoupitoulas','CHOP-ih-TOO-lus','A long street that follows the river.'],['Burgundy Street','bur-GUN-dee','Not like the wine.'],['Calliope Street','CAL-ee-ope','Three beats, not four.']];
+const GO=[['Frenchmen Street','Marigny','Live music clubs most nights, a short walk from the Quarter.'],['Magazine Street','Uptown to the Garden District','About six miles of shops, cafés and bars.'],['City Park','Mid-City','Old live oaks, a sculpture garden and paddle boats.'],['Bayou St. John','Mid-City','Paddleboards, picnics and sunsets on the water.'],['Crescent Park','Marigny and Bywater','A riverfront path with views of the skyline.'],['The Fly','Uptown, behind Audubon Park','A riverside lawn where locals watch the sunset.'],['Oak Street','Carrollton','A small main street with po’boys and live music.'],['St. Roch Market','St. Claude Avenue','A food hall in an old 1875 market building.'],['Freret Street','Uptown','Restaurants and bars near the universities.'],['Bacchanal','Bywater','Wine, cheese and live music in a backyard.']];
+const TR=[['Second line','Sundays, most of the year','Social clubs parade with a brass band, and anyone can dance along behind.'],['King cake','January 6 to Mardi Gras','Whoever finds the little plastic baby buys the next cake.'],['Mardi Gras Indians','Mardi Gras day and Super Sunday','Black Masking Indians parade in hand-sewn, beaded suits they spend all year making.'],['Red beans on Monday','Every Monday','Many kitchens and restaurants still serve red beans and rice.'],['Throws','Parade season','Beads, cups and, from the Zulu parade, hand-painted coconuts.'],['Jazz funeral','For musicians and loved ones','A slow hymn on the way, then joyful music on the way back.']];
+// Sample ads for testing only: real places, no real offers. Loaded from Driver settings, removed in one tap.
+const SAMPLES=[
+{n:'Café du Monde',h:'Beignets and café au lait since 1862',u:'https://www.cafedumonde.com',c:0,z:['French Quarter']},
+{n:'Preservation Hall',h:'Traditional New Orleans jazz in a small, historic hall',u:'https://www.preservationhall.com',c:3,z:['French Quarter']},
+{n:'Mardi Gras World',h:'See where the parade floats are built, all year long',u:'https://www.mardigrasworld.com',c:2,z:[]},
+{n:'Steamboat Natchez',h:'Jazz cruises on the Mississippi from the French Quarter',u:'https://www.steamboatnatchez.com',c:1,z:[]},
+{n:'Audubon Zoo',h:'Animals and gardens under the live oaks of Uptown',u:'https://audubonnatureinstitute.org/zoo',c:1,z:['Uptown','Garden District']},
+{n:'Angelo Brocato',h:'Italian gelato and cannoli in Mid-City since 1905',u:'https://www.angelobrocatoicecream.com',c:2,z:['Mid-City']}];
+
+// ---------- saved data (this iPad only) ----------
+const D0={food:FOOD,items:ITEMS,ads:[],st:{},fb:[],sp:{},v:2};
+let raw={};try{raw=JSON.parse(localStorage.getItem('ryuri')||'{}')||{}}catch(e){}
+let S={...D0,...raw};
+if(Object.keys(raw).length&&(raw.v||1)<2){if(!raw.own)S.food=FOOD;if(raw.drinks&&!raw.items)S.items='Drinks:\n'+raw.drinks.join('\n');delete S.drinks;delete S.own;S.v=2}
+['ads','fb'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});['st','sp'].forEach(k=>{if(!S[k]||typeof S[k]!='object')S[k]={}});if(!S.items)S.items=ITEMS;if(!S.since)S.since=new Date().toLocaleDateString();
+const save=()=>{try{localStorage.setItem('ryuri',JSON.stringify(S));return true}catch(e){return false}};save();
+
+// Always starts in Uber/Lyft mode, so booking never shows by accident.
+let priv=false,name='',trip='',asks=[],pin='',kind='All',eq='',web=[],webMsg='',qi=0,res=[],Q=[],cur='home',idle,adId='',adN=0,showT,adMsg='',lastV='',lastT=0,brk=false,brkN=0,lt='say',fbStar=0,sq=0,spMsg='',mres=[],mmsg='',tq=0,tans=null,tT,sl=null,SL=[],si=0;
+const QB=shuffle(QB0);
+const newGame=()=>{Q=shuffle(QB0).slice(0,8);qi=0;res=[];brk=false};newGame();
+
+// QR code maker: byte mode, error level M, versions 1-10 (up to 213 bytes). Returns a square array of booleans.
+const QR=(()=>{
+const EC=[0,[10,1,16],[16,1,28],[26,1,44],[18,2,32],[24,2,43],[16,4,27],[18,4,31],[22,2,38,2,39],[22,3,36,2,37],[26,4,43,1,44]];
+const AL=[0,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z};
+const div=d=>{const r=new Array(d).fill(0);r[d-1]=1;let root=1;for(let i=0;i<d;i++){for(let j=0;j<d;j++){r[j]=mul(r[j],root);if(j+1<d)r[j]^=r[j+1]}root=mul(root,2)}return r};
+const rem=(data,dv)=>{const r=new Array(dv.length).fill(0);for(const b of data){const f=b^r.shift();r.push(0);dv.forEach((c,i)=>r[i]^=mul(c,f))}return r};
+const MK=[(x,y)=>(x+y)%2==0,(x,y)=>y%2==0,(x,y)=>x%3==0,(x,y)=>(x+y)%3==0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2==0,(x,y)=>x*y%2+x*y%3==0,(x,y)=>(x*y%2+x*y%3)%2==0,(x,y)=>((x+y)%2+x*y%3)%2==0];
+return text=>{
+ const bytes=[...new TextEncoder().encode(text)];let v=1,t;
+ for(;v<=10;v++){t=EC[v];const cap=(t[1]*t[2]+(t[3]||0)*(t[4]||0))*8;if(4+(v<10?8:16)+bytes.length*8<=cap)break}
+ if(v>10)return null;
+ const nd=t[1]*t[2]+(t[3]||0)*(t[4]||0),bits=[],put=(val,n)=>{for(let i=n-1;i>=0;i--)bits.push((val>>>i)&1)};
+ put(4,4);put(bytes.length,v<10?8:16);bytes.forEach(b=>put(b,8));
+ put(0,Math.min(4,nd*8-bits.length));while(bits.length%8)bits.push(0);
+ const data=[];for(let i=0;i<bits.length;i+=8)data.push(parseInt(bits.slice(i,i+8).join(''),2));
+ for(let p=0;data.length<nd;p++)data.push(p%2?0x11:0xEC);
+ const blocks=[],dv=div(t[0]);let k=0;
+ [[t[1],t[2]],[t[3]||0,t[4]||0]].forEach(([c,len])=>{for(let i=0;i<c;i++){const d=data.slice(k,k+len);k+=len;blocks.push([d,rem(d,dv)])}});
+ const cw=[],ml=Math.max(...blocks.map(b=>b[0].length));
+ for(let i=0;i<ml;i++)blocks.forEach(b=>{if(i<b[0].length)cw.push(b[0][i])});
+ for(let i=0;i<t[0];i++)blocks.forEach(b=>cw.push(b[1][i]));
+ const n=v*4+17,M=[...Array(n)].map(()=>Array(n).fill(false)),F=[...Array(n)].map(()=>Array(n).fill(false));
+ const set=(x,y,d)=>{M[y][x]=d;F[y][x]=true};
+ for(let i=0;i<n;i++){set(6,i,i%2==0);set(i,6,i%2==0)}
+ [[3,3],[n-4,3],[3,n-4]].forEach(([cx,cy])=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const x=cx+dx,y=cy+dy,d=Math.max(Math.abs(dx),Math.abs(dy));if(x>=0&&x<n&&y>=0&&y<n)set(x,y,d!=2&&d!=4)}});
+ const al=AL[v],la=al.length-1;
+ al.forEach((ax,i)=>al.forEach((ay,j)=>{if((i==0&&j==0)||(i==0&&j==la)||(i==la&&j==0))return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(ax+dx,ay+dy,Math.max(Math.abs(dx),Math.abs(dy))!=1)}));
+ const fmt=mask=>{const d=mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((d<<10)|r)^0x5412,g=i=>((b>>>i)&1)==1;
+  for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+  for(let i=0;i<8;i++)set(n-1-i,8,g(i));for(let i=8;i<15;i++)set(8,n-15+i,g(i));set(8,n-8,true)};
+ fmt(0);
+ if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=(v<<12)|r;for(let i=0;i<18;i++){const d=((b>>>i)&1)==1,a=n-11+i%3,c=Math.floor(i/3);set(a,c,d);set(c,a,d)}}
+ let i=0;
+ for(let right=n-1;right>=1;right-=2){if(right==6)right=5;for(let vt=0;vt<n;vt++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)==0,y=up?n-1-vt:vt;if(!F[y][x]&&i<cw.length*8){M[y][x]=((cw[i>>>3]>>>(7-(i&7)))&1)==1;i++}}}
+ const apply=m=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!F[y][x]&&MK[m](x,y))M[y][x]=!M[y][x]};
+ const score=()=>{let s=0;
+  for(let a=0;a<2;a++)for(let p=0;p<n;p++){let run=1;for(let q=1;q<n;q++){const c=a?M[q][p]:M[p][q],l=a?M[q-1][p]:M[p][q-1];if(c==l){run++;if(run==5)s+=3;else if(run>5)s++}else run=1}}
+  for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++){const c=M[y][x];if(c==M[y][x+1]&&c==M[y+1][x]&&c==M[y+1][x+1])s+=3}
+  let dk=0;M.forEach(r=>r.forEach(c=>dk+=c));s+=Math.floor(Math.abs(dk*20-n*n*10)/(n*n))*10;return s};
+ let best=0,bs=1e9;for(let m=0;m<8;m++){apply(m);fmt(m);const s=score();if(s<bs){bs=s;best=m}apply(m)}
+ apply(best);fmt(best);return M}})();
+const qrSvg=(text,label)=>{const M=QR(text);if(!M)return'';const n=M.length;let d='';M.forEach((r,y)=>r.forEach((c,x)=>{if(c)d+=`M${x+4} ${y+4}h1v1h-1z`}));return`<svg class="qr" viewBox="0 0 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="${label}"><rect width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`};
+
+
+// ---------- ads ----------
+const ZN=[['French Quarter',29.9584,-90.0644,.9],['Marigny',29.965,-90.056,.8],['Bywater',29.964,-90.038,1],['Tremé',29.966,-90.071,.8],['CBD & Warehouse',29.948,-90.07,1],['Garden District',29.929,-90.084,.9],['Uptown',29.927,-90.11,2],['Mid-City',29.975,-90.095,1.6],['Lakeview',30.005,-90.105,1.6],['Algiers Point',29.952,-90.053,.7],['Metairie',30.0,-90.17,3.5],['Airport',29.9934,-90.258,2]];
+let pos=null,geo=null,geoErr='';
+const km=(a,b,c,d)=>{const R=6371,t=x=>x*Math.PI/180,x=Math.sin(t(c-a)/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(t(d-b)/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const zonesHere=()=>pos?ZN.filter(z=>km(pos[0],pos[1],z[1],z[2])<=z[3]).map(z=>z[0]):[];
+const here=()=>pos?(zonesHere()[0]||'Other areas'):'Location off';
+const watchGeo=()=>{if(geo!==null||!navigator.geolocation||!S.ads.some(a=>a.z&&a.z.length))return;geo=navigator.geolocation.watchPosition(p=>{const was=live().map(a=>a.id).join();pos=[p.coords.latitude,p.coords.longitude];geoErr='';if(cur=='home'&&live().map(a=>a.id).join()!=was)home()},e=>{geoErr=e.code==1?'Location is not allowed. Turn it on in Settings → Privacy & Security → Location Services → Safari Websites.':'Location not found yet.'},{enableHighAccuracy:false,maximumAge:60000,timeout:30000})};
+// An ad with areas shows only while the car is inside one of them; ads for this area come first.
+const live=()=>{const zh=zonesHere(),L=S.ads.filter(a=>a.on&&(!a.z||!a.z.length||a.z.some(z=>zh.includes(z))));return[...L.filter(a=>a.z&&a.z.length),...L.filter(a=>!a.z||!a.z.length)]},adBy=id=>S.ads.find(a=>a.id==id);
+const stat=(id,k)=>{const o=S.st[id]||(S.st[id]={v:0,o:0});o[k]++;const day=new Date().toLocaleDateString('en-CA');o.d=o.d||{};o.d[day]=o.d[day]||[0,0];o.d[day][k=='v'?0:1]++;if(k=='v'){o.z=o.z||{};const z=here();o.z[z]=(o.z[z]||0)+1}save()};
+const tagged=u=>{try{const x=new URL(/^https?:\/\//i.test(u)?u:'https://'+u);if(!/^https?:$/.test(x.protocol))return'';if(!x.searchParams.has('utm_source')){x.searchParams.set('utm_source','ridewithyuri');x.searchParams.set('utm_medium','car_screen')}return x.href}catch(e){return''}};
+const pic=a=>a.img&&a.img.startsWith('data:image/')?`<img src="${a.img}" alt="">`:`<i class="ph" style="background:var(--${C[(a.c||0)%4]})"></i>`;
+const adQr=a=>{const u=a.u&&tagged(a.u);return u?qrSvg(u,'QR code for '+E(a.n)):''};
+const tg=(a,light)=>`<span class="tag${light?' light':''}">${a.s?'Sample ad':'Sponsored'}</span>`;
+function spon(){const L=live(),b=$('spon');$('dealsl').hidden=!L.length;if(!L.length){b.hidden=true;return}const a=L[adN%L.length];b.hidden=false;b.dataset.ad=a.id;
+ b.innerHTML=`${pic(a)}<div>${tg(a)}<b>${E(a.n)}</b><span>${E(a.o||a.h)}</span></div>`;if(cur=='home'&&$('show').hidden&&!document.hidden&&(a.id!=lastV||Date.now()-lastT>11000)){lastV=a.id;lastT=Date.now();stat(a.id,'v')}}
+async function shrink(f){if(!f)return'';const u=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+ const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});const k=Math.min(1,960/im.width),c=document.createElement('canvas');
+ c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.78)}
+
+// ---------- the loop when nobody taps: trivia, fun facts and ads ----------
+function slides(){const L=live(),t=shuffle(QB0).slice(0,4),f=shuffle(FACTS).slice(0,4),o=[];let n=adN;for(let i=0;i<4;i++){o.push({t:'q',q:t[i]});if(L.length)o.push({t:'ad',a:L[n++%L.length]});o.push({t:'f',f:f[i]});if(L.length>1)o.push({t:'ad',a:L[n++%L.length]})}return o}
+function slide(){if(si>=SL.length){SL=slides();si=0}const s=SL[si++],box=$('show');sl=s;
+ if(s.t=='ad'){const a=s.a,q=adQr(a);box.className='ad';box.innerHTML=`<div class="pic" style="${a.img&&a.img.startsWith('data:image/')?`background-image:url('${a.img}')`:`background:var(--${C[(a.c||0)%4]})`}"></div><div class="txt">${tg(a,1)}<h2>${E(a.n)}</h2><p style="font-size:22px">${E(a.h)}</p>${a.o?`<p class="offer">${E(a.o)}</p>`:''}${q?q+'<p>Scan with your phone’s camera</p>':''}</div><span class="hint">Tap anywhere to go back</span>`;if(!document.hidden)stat(a.id,'v')}
+ else if(s.t=='q'){const[q,a]=s.q;box.className='solo';box.innerHTML=`<div class="txt"><span class="tag light">Trivia · tap an answer</span><h2>${q}</h2><div class="sa">${a.map((x,i)=>`<button class="a" data-sans="${i}">${x}</button>`).join('')}</div><p class="why" id="swhy"></p></div><span class="hint">Tap outside to go back</span>`}
+ else{box.className='solo';box.innerHTML=`<div class="txt"><span class="tag light">Did you know?</span><h2>${s.f}</h2></div><span class="hint">Tap anywhere to go back</span>`}
+ clearTimeout(showT);showT=setTimeout(slide,s.t=='q'?15000:11000)}
+function reveal(i){const[,a,c,w]=sl.q;$('show').querySelectorAll('[data-sans]').forEach((b,j)=>{b.disabled=true;if(j==c){b.classList.add('ok');b.textContent+=' ✓'}else if(j==i)b.classList.add('no')});$('swhy').innerHTML=E((i==c?'Yes! ':'Not quite. ')+w)+' <button class="go" data-sgo style="margin-left:10px">Play the full game</button>';clearTimeout(showT);showT=setTimeout(slide,9000)}
+function startShow(){if(['set','pin','report','spcode'].includes(cur))return;$('sheet').hidden=true;$('show').hidden=false;SL=[];si=0;slide()}
+function stopShow(){clearTimeout(showT);$('show').hidden=true}
+
+// ---------- Spotify: passenger picks a song, it goes into the car's queue ----------
+const SPA='https://api.spotify.com/v1',SPT='https://accounts.spotify.com/api/token',RED=location.origin+location.pathname;
+const spOn=()=>!!(S.sp.cid&&S.sp.rt);
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function spToken(){const p=S.sp;if(p.at&&p.exp>Date.now()+60000)return p.at;if(!p.rt||!p.cid)return null;
+ try{const r=await fetch(SPT,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'refresh_token',refresh_token:p.rt,client_id:p.cid})});
+  if(!r.ok){if(r.status==400){p.rt='';p.at='';save()}return null}
+  const j=await r.json();p.at=j.access_token;p.exp=Date.now()+j.expires_in*1000;if(j.refresh_token)p.rt=j.refresh_token;save();return p.at}catch(e){return null}}
+async function sp(path,opt={}){const t=await spToken();if(!t)return{status:401};try{const r=await fetch(SPA+path,{...opt,headers:{Authorization:'Bearer '+t}});let j=null;if(r.status!=204){try{j=await r.json()}catch(e){}}return{status:r.status,j}}catch(e){return{status:0}}}
+async function spConnect(){const cid=S.sp.cid,v=b64u(crypto.getRandomValues(new Uint8Array(48))),ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+ location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({response_type:'code',client_id:cid,scope:'user-read-playback-state user-modify-playback-state user-read-currently-playing',redirect_uri:RED,code_challenge_method:'S256',code_challenge:ch,state:'ry.'+cid+'.'+v})}
+// The check code travels in "state", so this also works when Spotify sends you back to Safari instead of the Home Screen app.
+async function spReturn(){const u=new URL(location.href),code=u.searchParams.get('code'),st=u.searchParams.get('state')||'',err=u.searchParams.get('error');if(!code&&!err)return'';history.replaceState(null,'',RED);
+ const p=st.split('.');if(err||p.length!=3||p[0]!='ry'){spMsg='Spotify did not connect. Try again.';return'err'}
+ try{const r=await fetch(SPT,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'authorization_code',code,redirect_uri:RED,client_id:p[1],code_verifier:p[2]})});const j=await r.json();if(!r.ok||!j.refresh_token)throw 0;
+  S.sp={...S.sp,cid:p[1],rt:j.refresh_token,at:j.access_token,exp:Date.now()+j.expires_in*1000};save();spMsg='Spotify is connected.';return navigator.standalone?'ok':'safari'}catch(e){spMsg='Spotify did not connect. Try again.';return'err'}}
+const arts=t=>(t.artists||[]).map(a=>a.name).join(', ');
+const mlist=()=>mmsg?`<p>${E(mmsg)}</p>`:mres.map((t,i)=>{const im=(t.album&&t.album.images||[]).slice(-1)[0];return`<button class="row cr trk" data-trk="${i}">${im?`<img src="${E(im.url)}" alt="">`:'<img alt="">'}<span>${E(t.name)}<br><small style="white-space:normal">${E(arts(t))}</small></span><small>Add</small></button>`}).join('');
+const rmres=()=>{const el=$('mres');if(el)el.innerHTML=mlist()};
+async function msearch(q){mmsg='Searching…';mres=[];rmres();const r=await sp('/search?'+new URLSearchParams({q,type:'track',limit:'15',market:'from_token'}));
+ if(r.status!=200||!r.j){mmsg='Search isn’t working right now. Tap a mood or tell Yuri the song.';}else{mres=(r.j.tracks&&r.j.tracks.items||[]).filter(t=>S.sp.ex||!t.explicit).slice(0,8);mmsg=mres.length?'':'No songs found. Try another name.'}rmres()}
+async function mnow(){const el=$('mnow');if(!el)return;const r=await sp('/me/player/currently-playing');if(r.status==200&&r.j&&r.j.item){const t=r.j.item,im=(t.album&&t.album.images||[]).slice(-1)[0];el.innerHTML=`${im?`<img src="${E(im.url)}" alt="">`:''}<div><small>Now playing in the car</small><b>${E(t.name)}</b><span>${E(arts(t))}</span></div>`;el.hidden=false}}
+async function addSong(t){if(sq>=3){sheet('That’s 3 songs this ride','Ask Yuri if you’d like more.');return}
+ const r=await sp('/me/player/queue?uri='+encodeURIComponent(t.uri),{method:'POST'});
+ if(r.status==200||r.status==204){sq++;asks.unshift({t:'Song added: '+t.name+' by '+arts(t),h:time()});sheet('Added to the queue','“'+t.name+'” by '+arts(t)+' plays after the current song.')}
+ else ask('Could you play '+t.name+' by '+arts(t)+', please?',r.status==404?'Spotify isn’t playing in the car right now, so Yuri will add it at a safe stop.':'Couldn’t reach Spotify. Yuri will add it at a safe stop.')}
+async function spDevices(){const el=$('spdev');el.textContent='Checking…';const r=await sp('/me/player/devices');const d=r.j&&r.j.devices||[];el.innerHTML=r.status!=200?'<p class="note">Couldn’t reach Spotify.</p>':d.length?d.map(x=>`<div class="it"><span>${E(x.name)} <small>(${E(x.type)})</small></span><small>${x.is_active?'Playing now':'Ready'}</small></div>`).join(''):'<p class="note">No devices found. Start Spotify in the car first.</p>'}
+
+// ---------- place search (OpenStreetMap, free, no account) ----------
+async function webSearch(q){if(!q){$('eatq').focus();return}webMsg='Searching…';web=[];rweb();
+ try{const p=new URLSearchParams({q,limit:'8',lang:'en',bbox:'-90.35,29.85,-89.9,30.12',lat:pos?pos[0]:29.951,lon:pos?pos[1]:-90.071});const r=await fetch('https://photon.komoot.io/api/?'+p),j=await r.json();
+  web=(j.features||[]).map(f=>{const x=f.properties||{},st=[x.housenumber,x.street].filter(Boolean).join(' ');return{n:x.name||st||'Place',ad:[st,x.district||x.locality||x.city].filter(Boolean).filter((s,i,a)=>a.indexOf(s)==i&&s!=x.name).join(', ')}});webMsg=web.length?'':'Nothing found. Try another name.'}
+ catch(e){web=[];webMsg='Search isn’t working right now. Tell Yuri the name instead.'}rweb()}
+const webList=()=>webMsg?`<p class="note">${E(webMsg)}</p>`:web.length?`<h3 class="sub">All of New Orleans</h3><div class="list">${web.map(p=>`<button class="row cr" data-dest="${E(p.n+(p.ad?', '+p.ad:''))}"><span>${E(p.n)}<br><small style="white-space:normal">${E(p.ad)}</small></span><small>Go here</small></button>`).join('')}</div>`:'';
+const rweb=()=>{const el=$('weblist');if(el)el.innerHTML=webList()};
+const eatList=()=>{const q=eq.toLowerCase(),L=S.food.filter(f=>(kind=='All'||f.k==kind)&&(!q||[f.n,f.a,f.d,f.k].join(' ').toLowerCase().includes(q))).sort((a,b)=>!!b.sp-!!a.sp);
+ return L.map(f=>`<article class="card${f.sp?' sp':''}">${f.sp?'<span class="tag">Sponsored</span>':''}<h3>${E(f.n)}</h3><p class="w">${E(f.a)}</p><p>${E(f.d)}</p><button class="go" data-dest="${E(f.n+', '+f.a)}">Go here</button></article>`).join('')||`<p>${q?'None of the classics match. Try “Search all of New Orleans”.':'No places yet.'}</p>`};
+
+// ---------- the streetcar scene, all the way across ----------
+const scene=()=>{const hs=[['#f9b3a9','#1b574d'],['#ffe2a0','#2f6f9a'],['#9fd6bd','#b3261e'],['#a5d3ec','#7a3b2e'],['#fff0d8','#1b574d']];let h='<circle cx="1040" cy="66" r="34" fill="#fff0c9"/>';
+ for(let i=0;i<13;i++){const[w,s]=hs[i%5],x=i*96-24,r=i%2?42:50;h+=`<g transform="translate(${x} 100)"><path d="M-3 78L45 ${r}L93 78z" fill="#7d4438"/><path d="M45 ${r}L93 78H60z" fill="#63332a"/><path d="M0 78H92V200H0z" fill="${w}"/><path d="M0 78H92V86H0z" fill="#0002"/>`+[12,53].map(a=>`<path d="M${a} 98h25v62h-25z" fill="#fff6d8"/><path d="M${a-6} 98h9v62h-9zM${a+22} 98h9v62h-9z" fill="${s}"/>`).join('')+`<path d="M0 88H90" stroke="#12302b" stroke-width="3"/><path d="M3 88v112M87 88v112" stroke="#fff6e6" stroke-width="4"/></g>`}
+ h+='<path d="M-20 294H1220V330H-20z" fill="#3f7a52"/><path d="M-20 313H1220" stroke="#12302b" stroke-width="4"/><path d="M-20 120H1220" stroke="#12302b" stroke-width="1.500"/>';
+ h+='<g transform="translate(0 100)"><g class="car"><path d="M215 92L250 20" stroke="#12302b" stroke-width="3"/><path d="M76 92q4-12 20-12H344q16 0 20 12z" fill="#8c2f24"/><path d="M62 100q0-8 8-8H370q8 0 8 8v92H62z" fill="#2c6b4a"/><path d="M62 164H378v28H62z" fill="#1d4f36"/><path d="M62 160H378v4H62z" fill="#ffd46e"/><path d="M120 97H320v24H120z" fill="#12211e"/><text id="roll" x="220" y="115" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="16" fill="#fff4c4"></text>';
+ for(let x=100;x<320;x+=31)h+=`<path d="M${x} 127h25v28h-25z" fill="#ffeebb"/><path d="M${x} 127h25l-25 16z" fill="#fff8e0"/>`;
+ h+='<path d="M68 106h24v82H68zM348 106h24v82h-24z" fill="#8c2f24"/><path d="M72 111h16v42H72zM352 111h16v42h-16z" fill="#ffeebb"/><circle cx="376" cy="174" r="5" fill="#fff8e0"/>'+[112,148,292,328].map(x=>`<circle cx="${x}" cy="200" r="13" fill="#12211e"/><circle cx="${x}" cy="200" r="5" fill="#8b9a94"/>`).join('')+'</g></g>';$('scene').innerHTML=h};
+
+// ---------- home ----------
+function tnow(){const el=$('tnow');const[q,a,c,w]=QB[tq],d=tans!=null;
+ el.innerHTML=`<span class="tag">Trivia</span><h3>${q}</h3>${a.map((x,i)=>`<button class="a ${d?i==c?'ok':i==tans?'no':'':''}" data-tans="${i}" ${d?'disabled':''}>${x}${d&&i==c?' ✓':''}</button>`).join('')}<p class="why">${d?E((tans==c?'Yes! ':'Not quite. ')+w):'Tap an answer.'}</p><button class="link" data-go="quiz">Play the full game</button>`;
+ clearTimeout(tT);tT=setTimeout(()=>{tq=(tq+1)%QB.length;tans=null;if(cur=='home')tnow()},d?9000:20000)}
+function home(){
+ const t=[['drinks','cup','Lagniappe','Drinks, snacks and comfort'],['need','bell','Need something?','Cooler, quieter, a stop'],['music','note','Your music',spOn()?'Add a song to the car':'Pick it for Spotify'],['screen','tv','Back screen','Shows, games, headphones'],['eat','fork','Where to eat','Classics and search'],['quiz','quiz','Trivia','Play New Orleans trivia'],['say','say','Talk local','Slang, secrets, local spots'],['tell','pen','Tell Yuri','Leave a note or review']];
+ $('doors').innerHTML=t.map(([g,i,a,b],n)=>`<button class="door" data-go="${g}" ${bg([0,2,1,3,2,0,3,1][n])}>${ic(i)}<div><b>${a}</b><span>${b}</span></div></button>`).join('');
+ $('againb').hidden=!priv;
+ $('greet').textContent=priv&&name?`Welcome, ${name}`:'Welcome aboard, I’m Yuri';
+ $('trip').textContent=priv&&trip?trip:'Please buckle up, then make yourself at home.';
+ $('roll').textContent=(priv&&name?name:'Yuri').slice(0,18);spon();tnow()}
+const groups=()=>{const g=[];let c=null;S.items.split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>{if(x.endsWith(':')){c={h:x.slice(0,-1),l:[]};g.push(c)}else{if(!c){c={h:'',l:[]};g.push(c)}c.l.push(x)}});return g.filter(x=>x.l.length)};
+const card=(a,b,c)=>`<article class="card"><h3>${E(a)}</h3>${b?`<p class="w">${E(b)}</p>`:''}<p>${E(c)}</p></article>`;
+
+// ---------- screens ----------
+const V={
+drinks:()=>`<h2>Lagniappe</h2><p class="lead">A little something extra, on the house. Tap what you’d like and Yuri will hand it back at a safe stop.</p>${groups().map((g,gi)=>`${g.h?`<h3 class="sub">${E(g.h)}</h3>`:''}<div class="list">${g.l.map((d,i)=>`<button class="row" ${bg(i+gi)} data-ask="${E(d)}, please.">${E(d)}<small>Ask for it</small></button>`).join('')}</div>`).join('')}`,
+need:()=>`<h2>Need something?</h2><p class="lead">Tap it and it shows on the screen. Yuri will take care of it at a safe moment.</p>${NEED.map(([h,l],gi)=>`<h3 class="sub">${h}</h3><div class="list">${l.map(([a,b],i)=>`<button class="row" ${bg(i+gi)} data-ask="${E(b)}">${a}</button>`).join('')}</div>`).join('')}`,
+music:()=>{const on=spOn();return`<h2>You pick the music</h2><p class="lead">${on?'Search a song and add it to the car’s queue. It plays after the current song. Up to 3 songs a ride.':'Name a song or artist, or choose a mood. Yuri plays it on Spotify.'}</p>${on?'<div id="mnow" class="now" hidden></div>':''}<form id="song" class="srch"><label class="sr" for="songname">Song or artist</label><input id="songname" maxlength="60" autocomplete="off" enterkeyhint="search" placeholder="Song or artist"><button class="go">${on?'Search':'Ask for it'}</button></form>${on?`<div id="mres" class="list" style="margin-top:14px">${mlist()}</div>`:''}<h3 class="sub">Or a mood</h3><div class="chips">${MOODS.map(([m])=>`<button class="chip" data-mood="${E(m)}">${m}</button>`).join('')}</div>`},
+screen:()=>`<h2>The back screen</h2><p class="lead">The screen between the front seats is yours for the ride.</p><div class="list">
+<article class="card"><h3>Watch</h3><p>Shows and videos play right on the back screen.</p><div class="chips">${['Netflix','YouTube'].map(a=>`<button class="chip dark" data-ask="Could you start ${a} on the back screen, please?">${a}</button>`).join('')}</div></article>
+<article class="card"><h3>Play</h3><p>Games and karaoke for the ride.</p><div class="chips"><button class="chip dark" data-ask="Could you start a game on the back screen, please?">A game</button><button class="chip dark" data-ask="Could you start karaoke, please?">Karaoke</button></div></article>
+<article class="card"><h3>Your headphones</h3><ol class="steps"><li>Put your Bluetooth headphones in pairing mode.</li><li>On the back screen, open the Bluetooth menu.</li><li>Pick your headphones from the list.</li></ol><button class="go" data-ask="Could you help me connect my headphones to the back screen, please?">Ask for help</button></article>
+<article class="card"><h3>Your temperature</h3><p>Use the back screen to change the fan and temperature for the back seats, and to turn on your seat heater.</p><div class="chips"><button class="chip dark" data-ask="Could you make it cooler, please?">Cooler</button><button class="chip dark" data-ask="Could you make it warmer, please?">Warmer</button></div></article></div>`,
+eat:()=>{const k=['All',...new Set(S.food.map(f=>f.k))];if(!k.includes(kind))kind='All';return`<h2>Where to eat</h2><p class="lead">New Orleans classics, picked by a former sous chef. Find a place and show Yuri where you’d like to go.</p>
+<form id="eatform" class="srch"><label class="sr" for="eatq">Search</label><input id="eatq" value="${E(eq)}" maxlength="60" autocomplete="off" enterkeyhint="search" placeholder="A place, a dish or a neighborhood"><button class="go">Search all of New Orleans</button></form>
+<div class="chips" style="margin:14px 0">${k.map(x=>`<button class="chip" data-kind="${E(x)}" aria-pressed="${x==kind}">${E(x)}</button>`).join('')}</div><div id="eatlist" class="list">${eatList()}</div><div id="weblist">${webList()}</div><p class="note">Check opening hours before you go. For a new stop or drop-off, update it in your ride app too.</p>`},
+quiz:()=>{if(brk){const L=live();if(!L.length)brk=false;else{const a=L[brkN++%L.length],q=adQr(a);stat(a.id,'v');return`<h2>Quick break</h2><p class="lead">A word from a local spot, then question ${qi+1}.</p><div class="brk"><div>${pic(a)}</div><div>${tg(a)}<h3 style="font-size:30px;margin-top:8px">${E(a.n)}</h3><p>${E(a.h)}</p>${a.o?`<p style="font-weight:700;font-size:20px;margin-top:8px">${E(a.o)}</p>`:''}${q?`<div style="margin-top:12px">${q}</div>`:''}<button class="go" data-quiz="cont" style="margin-top:16px;background:var(--ink);color:#fff">Next question</button></div></div>`}}
+ const bar=`<div class="score" aria-hidden="true">${Q.map((_,i)=>`<i class="${res[i]==null?'':res[i]==Q[i][2]?'ok':'no'}"></i>`).join('')}</div>`,pts=res.filter((r,i)=>r==Q[i][2]).length;
+ if(qi>=Q.length)return`<h2>${pts} out of ${Q.length}</h2><p class="lead">${pts>6?'You could give the tour yourself.':pts>3?'Not bad at all. One more beignet and you’re a local.':'Now you have eight good stories to tell.'}</p>${bar}<button class="go" data-quiz="again">Play again</button>`;
+ const[q,a,c,w]=Q[qi],r=res[qi],done=r!=null;
+ return`<h2>New Orleans trivia</h2><p class="lead">Question ${qi+1} of ${Q.length}</p>${bar}<div class="q"><h3>${q}</h3>${a.map((x,i)=>`<button class="a ${done?i==c?'ok':i==r?'no':'':''}" data-ans="${i}" ${done?'disabled':''}>${x}${done&&i==c?' ✓':''}</button>`).join('')}<p class="why" aria-live="polite">${done?(r==c?'Yes! ':'Not quite. ')+w:''}</p>${done?`<button class="go" data-quiz="next">${qi+1<Q.length?'Next question':'See my score'}</button>`:''}</div>`},
+say:()=>{const T=[['say','Say it'],['facts','Did you know?'],['go','Where locals go'],['trad','Traditions']];return`<h2>Talk like a local</h2><p class="lead">Slang, secrets and the places New Orleanians actually go.</p><div class="chips" style="margin-bottom:16px">${T.map(([k,l])=>`<button class="chip" data-lt="${k}" aria-pressed="${lt==k}">${l}</button>`).join('')}</div><div class="list">${lt=='say'?W.map(([a,b,c])=>card(a,b,c)).join(''):lt=='facts'?FACTS.map(f=>`<article class="card"><p style="font-size:19px">${E(f)}</p></article>`).join(''):(lt=='go'?GO:TR).map(([a,b,c])=>card(a,b,c)).join('')}</div>`},
+tell:()=>`<h2>Tell Yuri</h2><p class="lead">How was the ride? Leave a review, an idea or a thank-you. Yuri reads every note after the ride.</p><form id="note"><fieldset class="stars"><legend>Your rating (optional)</legend>${[1,2,3,4,5].map(n=>`<button type="button" class="star" data-star="${n}" aria-pressed="${n<=fbStar}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</fieldset><label>Your note<textarea id="notetext" rows="4" maxlength="400" placeholder="Great music, and thanks for the water!"></textarea></label><label>Your first name (optional)<input id="notename" maxlength="30" autocomplete="off"></label><button class="go">Send to Yuri</button></form><p class="note">Need something right now? Use “Need something?” on the home screen.</p>`,
+deals:()=>{const L=live();return`<h2>Local deals</h2><p class="lead">From New Orleans businesses. Tap one to see more.</p><div class="list">${L.map(a=>`<button class="row cr" style="flex-direction:column;align-items:stretch;padding:12px" data-ad="${E(a.id)}">${pic(a).replace('<i class="ph"','<i class="ph" style="height:120px;border-radius:10px;display:block"').replace('<img ','<img style="width:100%;height:150px;object-fit:cover;border-radius:10px" ')}${tg(a)}<span>${E(a.n)}<br><small style="white-space:normal">${E(a.o||a.h)}</small></span></button>`).join('')||'<p>No deals right now.</p>'}</div>`},
+ad:()=>{const a=adBy(adId);if(!a)return'<h2>This offer has ended</h2>';const q=adQr(a);return`<div class="adv"><div>${pic(a)}<p style="margin-top:14px">${tg(a,1)}</p><h2 style="margin-top:8px">${E(a.n)}</h2><p class="lead" style="margin-bottom:0">${E(a.h)}</p>${a.o?`<p class="offer">${E(a.o)}</p>`:''}</div><div>${q?q+'<p style="text-align:center">Point your phone’s camera here</p>':'<p class="note">Ask Yuri about this one.</p>'}</div></div>`},
+again:()=>priv?`<h2>Ride with Yuri again</h2><p class="lead">Point your phone’s camera here to book your next ride.</p><svg class="qr" viewBox="0 0 35 35" shape-rendering="crispEdges" role="img" aria-label="QR code for Yuri’s booking page"><path d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM24 1h1v1h-1zM27 1h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM30 1h1v1h-1zM31 1h1v1h-1zM32 1h1v1h-1zM33 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM23 2h1v1h-1zM27 2h1v1h-1zM33 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM27 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM31 3h1v1h-1zM33 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM33 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM25 5h1v1h-1zM27 5h1v1h-1zM29 5h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM33 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM31 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM16 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM27 9h1v1h-1zM28 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM31 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM1 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM33 13h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM27 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM32 14h1v1h-1zM33 14h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM30 15h1v1h-1zM31 15h1v1h-1zM32 15h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM14 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM30 16h1v1h-1zM31 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM33 17h1v1h-1zM4 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM33 18h1v1h-1zM1 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM23 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM17 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM33 21h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM27 22h1v1h-1zM31 22h1v1h-1zM33 22h1v1h-1zM1 23h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM26 23h1v1h-1zM32 23h1v1h-1zM1 24h1v1h-1zM5 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM13 24h1v1h-1zM16 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM1 25h1v1h-1zM3 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM32 25h1v1h-1zM33 25h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM29 26h1v1h-1zM31 26h1v1h-1zM33 26h1v1h-1zM1 27h1v1h-1zM2 27h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM7 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM31 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM33 28h1v1h-1zM1 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM5 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM19 29h1v1h-1zM22 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM1 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM7 30h1v1h-1zM9 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM29 30h1v1h-1zM33 30h1v1h-1zM1 31h1v1h-1zM3 31h1v1h-1zM4 31h1v1h-1zM5 31h1v1h-1zM7 31h1v1h-1zM9 31h1v1h-1zM10 31h1v1h-1zM11 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM20 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM30 31h1v1h-1zM31 31h1v1h-1zM1 32h1v1h-1zM7 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM21 32h1v1h-1zM22 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1zM1 33h1v1h-1zM2 33h1v1h-1zM3 33h1v1h-1zM4 33h1v1h-1zM5 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM9 33h1v1h-1zM10 33h1v1h-1zM11 33h1v1h-1zM12 33h1v1h-1zM14 33h1v1h-1zM17 33h1v1h-1zM18 33h1v1h-1zM20 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM26 33h1v1h-1zM28 33h1v1h-1zM32 33h1v1h-1z" fill="#000"/></svg><p style="text-align:center;overflow-wrap:anywhere">meterapp.co/drivers/yuri-de-melo</p>`:'',
+spcode:()=>`<h2>Spotify is connected</h2><p class="lead">You connected in Safari. To use it in the Ride With Yuri app on your Home Screen: copy this code, open the app, then go to Driver → Spotify in the car → paste it.</p><textarea id="spc" readonly rows="4">${E((S.sp.cid||'')+'.'+(S.sp.rt||''))}</textarea><button class="go" data-copy style="margin-top:12px">Copy code</button>`,
+pin:()=>`<h2 style="text-align:center">Driver only</h2><p class="lead" id="pmsg" style="text-align:center;margin-inline:auto" aria-live="polite">Enter the PIN.</p><div class="dots" id="dots"></div><div class="pad">${[1,2,3,4,5,6,7,8,9,'',0,'Delete'].map(n=>n===''?'<span></span>':`<button data-pin="${n}" class="${n=='Delete'?'s':''}">${n}</button>`).join('')}</div>`,
+report:()=>{const a=adBy(adId);if(!a)return'<h2>Ad removed</h2>';const t=S.st[a.id]||{v:0,o:0},d=t.d||{},M={};
+ Object.entries(d).forEach(([k,[v,o]])=>{const m=k.slice(0,7);M[m]=M[m]||{v:0,o:0,n:0};M[m].v+=v;M[m].o+=o;if(v)M[m].n++});
+ const ms=Object.keys(M).sort().reverse(),mn=m=>new Date(m+'-15T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'}),c0=ms[0]?M[ms[0]]:{v:0,o:0,n:0},zs=Object.entries(t.z||{}).sort((x,y)=>y[1]-x[1]);
+ return`<button class="back" data-go="set" style="margin-left:8px">Driver settings</button><h2>Sponsor report</h2><p class="lead">Take a screenshot and send it to the business.</p><div class="rep"><span class="tag">Ride With Yuri · Aura Metric Labs</span>${a.s?' <span class="tag">Sample</span>':''}<h3 style="font-size:30px;margin-top:10px">${E(a.n)}</h3><p>${E(a.h)}${a.z&&a.z.length?' · Areas: '+E(a.z.join(', ')):' · All areas'}</p>
+ <p style="margin-top:14px;font-weight:700">${ms[0]?mn(ms[0]):'No data yet'}</p><div class="big"><div><b>${c0.v}</b>Times on screen</div><div><b>${c0.o}</b>Taps to open</div><div><b>${c0.n}</b>Days it ran</div></div>
+ ${ms.length?`<table><tr><th>Month</th><th>On screen</th><th>Taps</th><th>Days</th></tr>${ms.map(m=>`<tr><td>${mn(m)}</td><td>${M[m].v}</td><td>${M[m].o}</td><td>${M[m].n}</td></tr>`).join('')}</table>`:''}
+ ${zs.length?`<table><tr><th>Where the car was</th><th>On screen</th></tr>${zs.map(([z,v])=>`<tr><td>${E(z)}</td><td>${v}</td></tr>`).join('')}</table>`:''}
+ <p class="note" style="margin-top:14px">On screen = the ad appeared on the passenger screen (welcome card, slideshow or trivia break). Taps = a passenger opened it. QR scans show in your website stats as “ridewithyuri”. Counted since ${E(S.since)}.</p></div>`},
+set:()=>{const fbAvg=(()=>{const r=S.fb.filter(f=>f.s);return r.length?` · average ${(r.reduce((s,f)=>s+f.s,0)/r.length).toFixed(1)} ★`:''})();return`<h2>Driver settings</h2><p class="lead">Only change these while parked.</p>
+<section class="panel"><h3>Type of ride</h3><div class="chips"><button class="chip" data-mode="0" aria-pressed="${!priv}">Uber or Lyft</button><button class="chip" data-mode="1" aria-pressed="${priv}">Private ride</button></div><p class="note" style="margin-top:12px">${priv?'The booking code is showing.':'The booking code is hidden.'}</p>
+${priv?`<form id="client" style="margin-top:14px"><label>Client’s first name<input id="cname" maxlength="18" autocomplete="off" value="${E(name)}"></label><label>Line under the greeting<input id="ctrip" maxlength="70" autocomplete="off" placeholder="Cruise port, boarding at noon" value="${E(trip)}"></label><button class="go">Show on welcome screen</button></form>`:''}</section>
+<section class="panel"><h3>Requests this ride</h3>${asks.length?asks.map(a=>`<div class="it"><span>${E(a.t)}</span><small>${a.h}</small></div>`).join(''):'<p>None yet.</p>'}</section>
+<section class="panel"><h3>Passenger notes (${S.fb.length})${fbAvg}</h3>${S.fb.map((f,i)=>`<div class="it"><div>${f.s?`<span style="color:var(--butter)">${'★'.repeat(f.s)}</span><span style="opacity:.4">${'★'.repeat(5-f.s)}</span> `:''}<small>${E(new Date(f.d).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))} · ${E(f.m)}${f.n?' · '+E(f.n):''}</small>${f.t?`<p>${E(f.t)}</p>`:''}</div><button class="quiet" data-fbdel="${i}" aria-label="Remove this note">Remove</button></div>`).join('')||'<p>No notes yet.</p>'}${S.fb.length?'<div class="chips" style="margin-top:10px"><button class="chip" data-fbclear>Delete all notes</button></div>':''}</section>
+<section class="panel"><h3>Spotify in the car</h3><p>${spOn()?'Connected.':'Not connected.'} ${E(spMsg)}</p>
+<form id="spform" style="margin-top:12px"><label>Client ID from your Spotify developer app<input id="spcid" maxlength="40" autocomplete="off" value="${E(S.sp.cid||'')}"></label><button class="go">${spOn()?'Connect again':'Save and connect'}</button></form>
+<form id="sppaste" style="margin-top:12px"><label>Or paste a connection code from Safari<input id="spcode" autocomplete="off"></label><button class="go">Use code</button></form>
+${spOn()?`<div class="chips" style="margin-top:12px"><button class="chip" data-spdev>Check the car is listening</button><button class="chip" data-spex aria-pressed="${!!S.sp.ex}">Explicit songs: ${S.sp.ex?'allowed':'hidden'}</button><button class="chip" data-spoff>Disconnect</button></div><div id="spdev"></div>`:''}
+<p class="note">Redirect URI for the Spotify app: ${E(RED)}</p></section>
+<section class="panel"><h3>Sponsor ads</h3>${S.ads.map(a=>{const t=S.st[a.id]||{v:0,o:0};return`<div class="ad-it">${pic(a)}<div><b>${E(a.n)}</b>${a.s?' <small style="display:inline">· sample</small>':''}<small>Shown ${t.v} · Opened ${t.o}${a.on?'':' · paused'}</small><small>${a.z&&a.z.length?'Only in: '+E(a.z.join(', ')):'Everywhere'}</small></div><button class="quiet" data-rep="${E(a.id)}">Report</button><button class="quiet" data-adon="${E(a.id)}">${a.on?'Pause':'Turn on'}</button><button class="quiet" data-addel="${E(a.id)}" aria-label="Remove ${E(a.n)}">Remove</button></div>`}).join('')||'<p>No ads yet.</p>'}
+<div class="chips" style="margin-top:12px"><button class="chip" data-sample="1">Load sample ads</button>${S.ads.some(a=>a.s)?'<button class="chip" data-sample="0">Remove sample ads</button>':''}${S.ads.length?'<button class="chip" data-adreset>Reset counts</button>':''}</div>
+${S.ads.some(a=>a.z&&a.z.length)?`<p class="note" style="margin-top:10px">Car location: <b>${E(here())}</b>${geoErr?' · '+E(geoErr):''}</p>`:''}<p class="note" style="margin-top:10px">Counts since ${E(S.since)}. Shown = times it was on screen. Opened = taps. QR scans show in the business’s own website stats as “ridewithyuri”. Sample ads are real places with no real offer, for testing only.</p>
+<form id="adform" style="margin-top:16px"><label>Business name<input id="an" required maxlength="40" autocomplete="off"></label><label>Headline<input id="ah" required maxlength="80" autocomplete="off" placeholder="The best po’boys in Mid-City"></label><label>Offer (optional)<input id="ao" maxlength="70" autocomplete="off" placeholder="10% off when you show this screen"></label><label>Website or offer link (makes the QR code)<input id="au" maxlength="160" autocomplete="off" inputmode="url" placeholder="example.com/deal"></label><label>Photo (optional)<input id="ai" type="file" accept="image/*"></label><fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:6px">Show only in these areas (leave empty = everywhere)</legend><div class="cks">${ZN.map(z=>`<label class="ck"><input type="checkbox" name="az" value="${E(z[0])}">${E(z[0])}</label>`).join('')}</div></fieldset><label>Color if no photo<select id="ac"><option value="0">Butter</option><option value="1">Mint</option><option value="2">Pink</option><option value="3">Blue</option></select></label><button class="go">Add ad</button></form>${adMsg?`<p class="note" role="alert">${E(adMsg)}</p>`:''}<p class="note">Ads stay on this iPad only. After 90 seconds with no taps, the screen shows trivia, fun facts and your ads.</p></section>
+<section class="panel"><h3>Lagniappe menu</h3><form id="dform"><label>One per line. A line ending with “:” starts a group, like Drinks:<textarea id="dlist" rows="10">${E(S.items)}</textarea></label><button class="go">Save menu</button></form></section>
+<section class="panel"><h3>Restaurants</h3>${S.food.map((f,i)=>`<div class="it"><span>${E(f.n)}</span><span><button class="quiet" data-fsp="${i}">Sponsored: ${f.sp?'on':'off'}</button> <button class="quiet" data-del="${i}" aria-label="Remove ${E(f.n)}">Remove</button></span></div>`).join('')}<form id="fform" style="margin-top:14px"><label>Name<input id="fn" required maxlength="40"></label><label>Neighborhood<input id="fa" required maxlength="40"></label><label>What to order<input id="fd" required maxlength="110"></label><label>Type<select id="fk"><option>Quick</option><option>Sit-down</option><option>Sweet</option><option>Drinks</option></select></label><button class="go">Add restaurant</button></form></section>
+<button class="go danger" data-end style="width:100%;margin-top:20px">End ride and reset</button>`}};
+function go(v,keep){cur=v;const h=v=='home'||!V[v]||(v=='again'&&!priv);$('home').hidden=!h;$('view').hidden=h;
+ if(h){cur='home';home()}else{if(v=='pin'&&!keep)pin='';$('view').innerHTML=`<button class="back" data-go="home">${ic('back')}Home</button>`+V[v]();if(v=='music'&&spOn())mnow()}
+ if(!keep){scrollTo(0,0);const t=h?null:$('view').querySelector('h2');if(t){t.tabIndex=-1;t.style.outline='none';t.focus({preventScroll:true})}}}
+function sheet(t,p){$('st').textContent=t;$('sheetp').textContent=p;$('sheet').hidden=false;$('sok').focus({preventScroll:true})}
+function ask(t,p){asks.unshift({t,h:time()});sheet('“'+t+'”',p||'Yuri will see it at the next safe stop. Feel free to say it too.')}
+function wake(){clearTimeout(idle);idle=setTimeout(()=>{$('sheet').hidden=true;if(['set','pin','report','spcode'].includes(cur))return;if(cur!='home')go('home');startShow()},90000)}
+
+// ---------- taps ----------
+document.addEventListener('click',e=>{wake();
+ if(e.target.closest('#show')){const b=e.target.closest('button');if(b&&b.dataset.sans!=null&&sl&&sl.t=='q')reveal(+b.dataset.sans);else if(b&&'sgo'in b.dataset){stopShow();newGame();go('quiz')}else{stopShow();go('home')}return}
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id=='sok'){$('sheet').hidden=true;return}
+ if(d.go){if(d.go=='quiz'&&qi>=Q.length)newGame();go(d.go)}
+ else if(d.ask)ask(d.ask);
+ else if(d.dest)ask('Can we go to '+d.dest+'?','Yuri will see it at the next safe stop. For a new stop or drop-off, update it in your ride app too.');
+ else if(d.tans!=null){tans=+d.tans;tnow()}
+ else if(d.kind){kind=d.kind;document.querySelectorAll('[data-kind]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.kind==kind));$('eatlist').innerHTML=eatList()}
+ else if(d.lt){lt=d.lt;go('say',1)}
+ else if(d.star){fbStar=+d.star;document.querySelectorAll('[data-star]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.star<=fbStar))}
+ else if(d.mood){const m=MOODS.find(x=>x[0]==d.mood);if(spOn()&&m&&m[1]){$('songname').value=m[0];msearch(m[1])}else ask(d.mood=='No music'?'No music, please.':'Could you play '+(d.mood=='Something calm'?'something calm':d.mood)+', please?')}
+ else if(d.trk!=null){const t=mres[+d.trk];if(t)addSong(t)}
+ else if(d.ans){res[qi]=+d.ans;go('quiz',1)}
+ else if(d.quiz){if(d.quiz=='next'){qi++;if(qi<Q.length&&qi%3==0&&live().length)brk=true}else if(d.quiz=='cont')brk=false;else newGame();go('quiz')}
+ else if(d.pin){pin=d.pin=='Delete'?pin.slice(0,-1):(pin+d.pin).slice(0,4);$('dots').textContent='•'.repeat(pin.length);if(pin.length==4){if(pin=='1234')go('set');else{pin='';$('dots').textContent='';$('pmsg').textContent='Wrong PIN. Try again.'}}}
+ else if(d.mode){priv=d.mode=='1';if(!priv){name='';trip=''}go('set',1)}
+ else if(d.ad){adId=d.ad;stat(d.ad,'o');go('ad')}
+ else if(d.adon){const a=adBy(d.adon);if(a){a.on=!a.on;save()}go('set',1)}
+ else if(d.addel){S.ads=S.ads.filter(a=>a.id!=d.addel);delete S.st[d.addel];save();go('set',1)}
+ else if('adreset'in d){S.st={};S.since=new Date().toLocaleDateString();save();go('set',1)}
+ else if(d.sample){if(d.sample=='1'){SAMPLES.forEach((x,i)=>{const id='sample-'+i;if(!adBy(id))S.ads.push({...x,id,o:'',img:'',on:true,s:true})})}else{S.ads.filter(a=>a.s).forEach(a=>delete S.st[a.id]);S.ads=S.ads.filter(a=>!a.s)}save();watchGeo();go('set',1)}
+ else if(d.rep){adId=d.rep;go('report')}
+ else if(d.fbdel!=null){S.fb.splice(+d.fbdel,1);save();go('set',1)}
+ else if('fbclear'in d){if(confirm('Delete all passenger notes? This can’t be undone.')){S.fb=[];save();go('set',1)}}
+ else if('spdev'in d)spDevices();
+ else if('spex'in d){S.sp.ex=!S.sp.ex;save();go('set',1)}
+ else if('spoff'in d){S.sp={cid:S.sp.cid};spMsg='';save();go('set',1)}
+ else if('copy'in d){const t=$('spc');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>{b.textContent='Copied'},()=>{b.textContent='Select the code and copy it'})}
+ else if(d.fsp){const f=S.food[d.fsp];if(f){f.sp=!f.sp;save()}go('set',1)}
+ else if(d.del){S.food=S.food.filter((_,i)=>i!=d.del);save();go('set',1)}
+ else if('end'in d){priv=false;name=trip='';asks=[];newGame();kind='All';eq='';web=[];webMsg='';sq=0;mres=[];mmsg='';fbStar=0;go('home')}});
+document.addEventListener('submit',e=>{e.preventDefault();const v=i=>$(i).value.trim(),id=e.target.id;
+ if(id=='song'){const s=v('songname');if(!s){$('songname').focus();return}if(spOn())msearch(s);else{ask('Could you play '+s+', please?');$('songname').value=''}}
+ if(id=='eatform'){eq=v('eatq');webSearch(eq)}
+ if(id=='client'){name=v('cname');trip=v('ctrip');go('home')}
+ if(id=='note'){const t=v('notetext');if(!t&&!fbStar){$('notetext').focus();return}S.fb.unshift({d:new Date().toISOString(),s:fbStar,t,n:v('notename'),m:priv?'Private ride':'Uber or Lyft'});save();fbStar=0;go('home');sheet('Thank you!','Yuri will read your note after the ride.')}
+ if(id=='dform'){S.items=$('dlist').value;save();go('drinks')}
+ if(id=='fform'){S.food=[...S.food,{n:v('fn'),a:v('fa'),d:v('fd'),k:v('fk')}];save();go('set',1)}
+ if(id=='spform'){const c=v('spcid');if(!/^[0-9a-f]{32}$/i.test(c)){spMsg='That Client ID doesn’t look right. It’s 32 letters and numbers.';go('set',1);return}S.sp.cid=c;save();spConnect()}
+ if(id=='sppaste'){const s=v('spcode'),i=s.indexOf('.');if(i<1){spMsg='That code doesn’t look right.';go('set',1);return}S.sp={...S.sp,cid:s.slice(0,i),rt:s.slice(i+1),at:'',exp:0};save();spToken().then(t=>{spMsg=t?'Spotify is connected.':'That code didn’t work. Connect again in Safari.';if(!t){S.sp.rt='';save()}go('set',1)})}
+ if(id=='adform'){const a={id:Date.now().toString(36),n:v('an'),h:v('ah'),o:v('ao'),u:v('au'),c:+$('ac').value,on:true,img:'',z:[...document.querySelectorAll('input[name=az]:checked')].map(x=>x.value)};
+  if(a.u&&!tagged(a.u)){adMsg='That link doesn’t look like a website. Try example.com/deal';go('set',1);return}
+  if(a.u&&!QR(tagged(a.u))){adMsg='That link is too long for a QR code. Use a shorter one.';go('set',1);return}
+  shrink($('ai').files[0]).catch(()=>'').then(img=>{a.img=img;S.ads.push(a);if(save()){adMsg='';watchGeo()}else{S.ads.pop();adMsg=img?'The iPad is out of space for photos. Try a smaller photo or remove an old ad.':'Could not save the ad.'}go('set',1)})}});
+document.addEventListener('input',e=>{wake();if(e.target.id=='eatq'){eq=e.target.value.trim();$('eatlist').innerHTML=eatList()}});
+document.addEventListener('keydown',e=>{if($('sheet').hidden)return;if(e.key=='Escape')$('sheet').hidden=true;if(e.key=='Tab'){e.preventDefault();$('sok').focus()}});
+// Keep the screen on. Ask again after the page comes back or on any tap.
+let lock=null;const keep=async()=>{try{if('wakeLock'in navigator&&!lock&&document.visibilityState=='visible'){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}}catch(e){}};
+document.addEventListener('visibilitychange',keep);document.addEventListener('pointerdown',keep,{passive:true});
+setInterval(()=>{if(cur=='home'&&$('show').hidden&&live().length>1){adN++;spon()}},12000);
+scene();home();wake();keep();watchGeo();
+spReturn().then(r=>{if(r=='safari')go('spcode');else if(r)sheet(r=='ok'?'Spotify is connected':'Spotify didn’t connect',spMsg)});
+}</script></body></html>
